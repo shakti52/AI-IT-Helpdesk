@@ -1,0 +1,27 @@
+
+# Streamlit UI
+streamlit
+
+# Environment configuration
+python-dotenv
+
+# LangChain
+langchain
+langchain-core
+langchain-community
+langchain-google-genai
+langchain-chroma
+
+# Vector database and embeddings
+chromadb
+sentence-transformers
+
+# Database
+sqlalchemy
+bcrypt
+
+# Utilities
+pypdf
+
+
+streamlit-cookies-controller

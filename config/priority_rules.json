@@ -1,0 +1,46 @@
+
+{
+    "priorities": {
+        "P1": {
+            "name": "Critical",
+            "description": "Major business disruption or critical security incident",
+            "rules": [
+                "Company-wide service outage",
+                "Critical security incident",
+                "Confirmed compromised account",
+                "Major business operations disrupted"
+            ]
+        },
+        "P2": {
+            "name": "High",
+            "description": "Important functionality unavailable or serious individual impact",
+            "rules": [
+                "Employee cannot access essential work systems",
+                "Serious hardware damage",
+                "Important business application unavailable",
+                "Employee unable to perform essential job responsibilities"
+            ]
+        },
+        "P3": {
+            "name": "Medium",
+            "description": "Individual technical issue with limited business impact",
+            "rules": [
+                "Outlook synchronization issue affecting one employee",
+                "Teams microphone or audio issue",
+                "Individual laptop performance issue",
+                "Printer issue with an alternative available"
+            ]
+        },
+        "P4": {
+            "name": "Low",
+            "description": "Routine request or minor inconvenience",
+            "rules": [
+                "New software installation request",
+                "General IT information request",
+                "Minor configuration assistance",
+                "Routine technical question"
+            ]
+        }
+    },
+    "default_priority": "P3"
+}
