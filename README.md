@@ -21,6 +21,26 @@ It also provides employee authentication, persistent chat history, ticket manage
 
 ---
 
+## 📸 Application Screenshots
+
+### Login Page
+<img width="1591" height="719" alt="AdobeExpressPhotos_9e7878e0af8d4eb5ada0b6e16f35ddcb_CopyEdited" src="https://github.com/user-attachments/assets/ef5ed3e7-5d94-4a24-a53b-0b5b354a82fd" />
+
+
+### AI Chat Interface
+<img width="1599" height="718" alt="image" src="https://github.com/user-attachments/assets/457d3605-e709-4337-88f9-787e310dfc47" />
+
+
+
+### Employee Dashboard
+<img width="1597" height="724" alt="image" src="https://github.com/user-attachments/assets/24e0786a-1634-45a4-a1dd-5b0815c9e325" />
+
+
+
+### Ticket Management
+<img width="1587" height="723" alt="image" src="https://github.com/user-attachments/assets/68d19eb9-abe2-4bc3-b0e6-ddda2121df62" />
+
+
 ## 🧰 Tech Stack
 
 | Category | Technology |
@@ -180,6 +200,8 @@ AI-IT-Helpdesk/
 ```
 
 ---
+
+
 
 ## ⚙️ Installation and Setup
 
