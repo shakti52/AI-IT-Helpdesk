@@ -1,124 +1,194 @@
 # 🛠️ AI IT Helpdesk Assistant
 
-**An AI-powered IT Helpdesk System built with Python, Streamlit, LangChain and Google Gemini.**
+An AI-powered IT Helpdesk Assistant built using **Python, LangChain, Google Gemini, ChromaDB, and Streamlit**.
 
-## 📌 Overview
+The application uses **Retrieval-Augmented Generation (RAG)** to retrieve relevant information from an IT support knowledge base and generate context-aware answers to employee queries.
 
-The AI IT Helpdesk Assistant is an intelligent support application designed to help employees resolve common IT-related issues through a conversational interface.
+It also provides employee authentication, persistent chat history, ticket management, and an interactive dashboard.
 
-It uses Retrieval-Augmented Generation (RAG) to retrieve relevant information from an IT support knowledge base and generate contextual responses using Google Gemini.
-
-The application also provides employee authentication, persistent chat history and ticket management capabilities through a SQLite database.
+---
 
 ## ✨ Features
 
-- **Employee Authentication:** Employee registration and login with password hashing.
-- **AI-Powered Chatbot:** Conversational IT support powered by Google Gemini.
-- **Retrieval-Augmented Generation (RAG):** Retrieves relevant information from a custom IT support knowledge base.
-- **Vector Search:** Uses ChromaDB and Hugging Face embeddings for semantic retrieval.
-- **Persistent Chat History:** Stores conversation history using SQLite.
-- **Ticket Management:** Allows employees to track their IT support tickets.
-- **Employee Dashboard:** Provides an interface for employees to access support features.
-- **Streamlit Interface:** Interactive web application with separate pages for login, dashboard, chat and tickets.
+- **AI-Powered IT Support:** Answers IT-related questions using Google Gemini.
+- **Retrieval-Augmented Generation (RAG):** Retrieves relevant information from an IT support knowledge base before generating responses.
+- **Semantic Search:** Uses Hugging Face embeddings and ChromaDB to find relevant documents.
+- **LangChain Integration:** Uses LangChain prompts, chains, retrievers, and output parsers to build the LLM application.
+- **Conversational Context:** Maintains chat history to support follow-up questions.
+- **Employee Authentication:** Provides employee registration and login with password hashing.
+- **Ticket Management:** Allows employees to create and track IT support tickets.
+- **Employee Dashboard:** Provides access to support features through a Streamlit interface.
+
+---
 
 ## 🧰 Tech Stack
 
-| Category | Technologies |
+| Category | Technology |
 |---|---|
 | Programming Language | Python |
 | Frontend | Streamlit |
 | LLM | Google Gemini |
 | LLM Framework | LangChain |
 | Prompt Management | LangChain Prompt Templates |
-| Processing Pipeline | LangChain Expression Language (LCEL) |
+| Chain Composition | LangChain Expression Language (LCEL) |
 | Output Parsing | StrOutputParser |
-| RAG | LangChain Retrievers |
+| Retrieval | LangChain Retrievers |
 | Vector Database | ChromaDB |
 | Embeddings | Hugging Face |
-| Database | SQLite |
+| Chat History | SQLite |
 | Authentication | bcrypt |
-| Environment Configuration | python-dotenv |
+| Environment Variables | python-dotenv |
 
-## 🏗️ Application Architecture
+---
 
-The application follows a modular architecture that separates the user interface, AI processing, authentication and database operations.
+## 🏗️ Architecture
+
+The application follows a modular architecture that separates the user interface, authentication, AI processing, retrieval, and database operations.
 
 ```text
-Employee
-   |
-   v
-Streamlit Application
-   |
-   v
-Authentication
-   |
-   v
-AI Chat Interface
-   |
-   v
-Chatbot Service
-   |
-   +----------------------+
-   |                      |
-   v                      v
-LangChain              ChromaDB
-   |                      |
-   v                      v
-Google Gemini       Knowledge Base
-   |
-   v
-AI-Generated Response
-   |
-   v
-Chat History (SQLite)
-
-Ticket Management
-   |
-   v
-SQLite Database
+                  Employee
+                     |
+                     v
+              Streamlit UI
+                     |
+                     v
+               Authentication
+                     |
+                     v
+              AI Chat Interface
+                     |
+                     v
+              Chatbot Service
+                     |
+                     v
+                LangChain
+                     |
+          +----------+----------+
+          |                     |
+          v                     v
+    RAG Retrieval          Chat History
+          |                     |
+          v                     v
+      ChromaDB                SQLite
+          |
+          v
+    Knowledge Base
+          |
+          v
+   Retrieved Context
+          |
+          v
+     Prompt Template
+          |
+          v
+     Google Gemini
+          |
+          v
+    Generated Answer
+          |
+          v
+      User Response
 ```
+
+---
+
+## 🧠 How RAG Works in This Project
+
+The application uses Retrieval-Augmented Generation to provide answers grounded in the IT support knowledge base.
+
+### RAG workflow
+
+**1. Knowledge Base**
+
+IT support information is maintained in the knowledge base.
+
+**2. Embeddings**
+
+Hugging Face embedding models convert text into numerical vector representations.
+
+**3. Vector Storage**
+
+ChromaDB stores the document embeddings and supports semantic similarity search.
+
+**4. User Query**
+
+An employee submits an IT-related question through the chat interface.
+
+**5. Document Retrieval**
+
+The LangChain retriever searches ChromaDB for relevant information related to the user's query.
+
+**6. Prompt Construction**
+
+The retrieved information is added to a prompt along with the user's question.
+
+**7. Response Generation**
+
+Google Gemini uses the provided context to generate a relevant response.
+
+```text
+User Question
+      |
+      v
+LangChain Retriever
+      |
+      v
+ChromaDB Similarity Search
+      |
+      v
+Relevant Documents
+      |
+      v
+Prompt Template
+      |
+      v
+Google Gemini
+      |
+      v
+Contextual Answer
+```
+
+---
 
 ## 📂 Project Structure
 
 ```text
-langchain_helpdesk/
-│
-├── app.py
-├── .env
-├── requirements.txt
+AI-IT-Helpdesk/
 │
 ├── auth/
-│   └── authentication.py
+│
+├── config/
 │
 ├── core/
-│   └── ticket_manager.py
+│
+├── knowledge_base/
+│
+├── rag/
+│   └── retriever.py
 │
 ├── services/
 │   └── chatbot_service.py
 │
-├── pages/
-│   ├── login.py
-│   ├── dashboard.py
-│   ├── chat.py
-│   └── tickets.py
+├── ui/
 │
-├── knowledge_base/
-│   └── it_support.txt
+├── app.py
+├── main.py
 │
-├── employees.db
-│
+├── requirements.txt
+├── .gitignore
 └── README.md
 ```
 
-*Note: The structure above is a representative overview. Adjust filenames and folders to match the actual repository before publishing.*
+---
 
 ## ⚙️ Installation and Setup
 
 ### 1. Clone the repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
-cd langchain_helpdesk
+git clone https://github.com/shakti52/AI-IT-Helpdesk.git
+
+cd AI-IT-Helpdesk
 ```
 
 ### 2. Create a virtual environment
@@ -127,10 +197,18 @@ cd langchain_helpdesk
 python -m venv venv
 ```
 
-Activate it on Windows:
+Activate the environment.
+
+**Windows:**
 
 ```bash
 venv\Scripts\activate
+```
+
+**macOS / Linux:**
+
+```bash
+source venv/bin/activate
 ```
 
 ### 3. Install dependencies
@@ -141,13 +219,15 @@ pip install -r requirements.txt
 
 ### 4. Configure environment variables
 
-Create a `.env` file in the project root:
+Create a `.env` file in the project root.
 
 ```env
 GOOGLE_API_KEY=your_google_api_key
 ```
 
-Obtain your API key through Google AI Studio.
+Obtain your API key through [Google AI Studio](https://aistudio.google.com/).
+
+Keep your API key private. Never commit your `.env` file to GitHub.
 
 ### 5. Run the application
 
@@ -157,44 +237,50 @@ streamlit run app.py
 
 Open the local URL displayed in your terminal.
 
-## 🔐 Configuration
-
-Keep API keys and other private configuration values in your local `.env` file.
-
-Do not commit `.env`, database files containing personal information, or other sensitive credentials to GitHub.
-
-## 🚀 Future Enhancements
-
-The following improvements are planned:
-
-- Integrate LangGraph for stateful AI workflow orchestration.
-- Implement actual LLM tool calling for ticket creation, status updates and closure.
-- Add human-in-the-loop approval for important actions.
-- Introduce structured outputs for predictable AI responses.
-- Improve conversation context management.
-- Develop a FastAPI backend.
-- Containerise the application using Docker.
-- Add AI response evaluation and workflow monitoring.
+---
 
 ## 🎯 Learning Objectives
 
-This project explores practical applications of:
+This project demonstrates practical implementation of:
 
 - Large Language Models (LLMs)
 - Retrieval-Augmented Generation (RAG)
-- Prompt Engineering
-- Vector Databases and Semantic Search
-- LangChain and LCEL
+- LangChain fundamentals
+- LangChain Expression Language (LCEL)
+- Prompt engineering
+- Text embeddings
+- Vector databases
+- Semantic search and document retrieval
 - Conversational AI
-- Database Integration
-- Python Application Development
+- LLM integration with Python applications
+
+---
+
+## 🚀 Future Improvements
+
+Potential improvements focused on LangChain and RAG:
+
+- Improve document chunking and chunk overlap.
+- Experiment with different retrieval strategies, including MMR.
+- Add metadata filtering to improve document retrieval.
+- Introduce reranking for more relevant search results.
+- Display retrieved source documents alongside generated answers.
+- Evaluate retrieval quality and answer accuracy using a test dataset.
+- Improve handling of follow-up questions and conversational context.
+- Explore hybrid search combining keyword and semantic retrieval.
+
+---
+
+## 📌 Project Scope
+
+The primary objective of this project is to demonstrate practical use of **LangChain and Retrieval-Augmented Generation** in an IT support application.
+
+The project combines LLM integration, document retrieval, vector search, and conversational AI with a simple user-facing interface.
+
+---
 
 ## 👨‍💻 Project Status
 
 **Currently under development.**
 
-The project is being progressively enhanced with more advanced AI capabilities and workflow orchestration.
-
----
-
-**Built with Python, LangChain, Google Gemini and Streamlit.**
+Built with Python, LangChain, Google Gemini, ChromaDB, and Streamlit.
